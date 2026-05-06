@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>corky</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="controls-panel">
+        <div class="add-controls">
+            <div class="add-todo-panel">
+                <button class="add-todo">add note</button>
+
+                <div class="dropdown-content" id="todo-menu">
+                    <div class="todo-panel">
+                        <button class="size-btn small">
+                            <img src="./assets/addTodo-small.png" alt="small" />
+                        </button>
+
+                        <button class="size-btn medium">
+                            <img src="./assets/addTodo-medium.png" alt="medium" />
+                        </button>
+
+                        <button class="size-btn large">
+                            <img src="./assets/addTodo-large.png" alt="large" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-image-panel">
+                <button class="add-image">add image</button>
+
+                <div class="dropdown-content" id="image-menu">
+                    <div class="upload-btn">upload</div>
+                    <input type="file" id="image-input" accept="image/*" style="display: none;"/>
+                </div>
+            </div>
+
+            <button class="clear-btn">clear all</button>
+        </div>
+
+        <div class="edit-controls">
+
+            <div class="edit-color-panel">
+
+                <button class="edit-color">edit color</button>
+                    <div class="dropdown-content" id="edit-color-menu">
+                        <div class="color-options-grid">
+                            <button class="color-btn" data-color="#ffcbcb"><img src="./assets/pink.png"></button>
+                            <button class="color-btn" data-color="#ffffbb"><img src="./assets/yellow.png"></button>
+                            <button class="color-btn" data-color="#c5f1c5"><img src="./assets/green.png"></button>
+                            <button class="color-btn" data-color="#c0cfff"><img src="./assets/blue.png"></button>
+                            <button class="color-btn" data-color="#f3ccff"><img src="./assets/purple.png"></button>
+                            <button class="color-btn" data-color="#ffffff"><img src="./assets/white.png"></button>
+                            <button class="color-btn" data-color="#cecece"><img src="./assets/gray.png"></button>
+                            <button class="color-btn" data-color="#ab9688"><img src="./assets/brown.png"></button>
+                        </div>
+                </div>
+            </div>
+
+            <div class="edit-pin-panel">
+                <button class="edit-pin">edit pushpin</button>
+                <div class="dropdown-content" id="edit-pin-menu">
+                    <div class="pin-options-grid">
+                        <button class="pin-btn" data-pin="red-pin"><img src="./assets/red-pin.png"></button>
+                        <button class="pin-btn" data-pin="cream-pin"><img src="./assets/cream-pin.png"></button>
+                        <button class="pin-btn" data-pin="pink-pin"><img src="./assets/pink-pin.png"></button>
+                        <button class="pin-btn" data-pin="star"><img src="./assets/star.png"></button>
+                        <button class="pin-btn" data-pin="paperclip"><img src="./assets/paperclip.png"></button>
+                        <button class="pin-btn" data-pin="clip"><img src="./assets/clip.png"></button>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="make-connection">connect</button>
+            <button class="delete-note">delete</button>
+        </div>
+        <button class="quit">X</button>
+    </div>
+
+    <div id ="image-size-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>select image size</h3>
+            <div class="size-options">
+                <button class="img-size-btn" data-size="small">small</button>
+                <button class="img-size-btn" data-size="medium">medium</button>
+                <button class="img-size-btn" data-size="large">large</button>
+            </div>
+            <button id="cancel-modal">cancel</button>
+        </div>
+    </div>
+    <div class="corkboard">
+        <svg id="connection-svg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;">
+            <defs>
+                <filter id="string-texture">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="3" result="noise"/>
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2"></feDisplacementMap>
+                </filter>
+            </defs>
+        </svg>
+
+        
+    </div>
+
+
+    <div class="drag-handle"></div>
+    <script src="script.js"></script>
+
+  </body>
+</html>

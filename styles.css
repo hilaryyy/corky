@@ -1,0 +1,550 @@
+@import url('https://fonts.googleapis.com/css2?family=Just+Another+Hand&display=swap');
+
+.just-another-hand-regular {
+  font-family: "Just Another Hand", cursive;
+  font-weight: 200;
+  font-style: normal;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Just Another Hand", cursive !important;
+}
+
+button, input, textarea, h3 {
+    font-family: "Just Another Hand", cursive !important;
+}
+img {
+    -webkit-user-drag: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-app-region: no-drag;
+}
+
+body {
+  margin: 0;
+  width: 100vw;
+  height: 100vh;
+  background-image: url(./assets/cork.avif);
+  background-size: cover;
+  user-select: none;
+  -webkit-app-region: no-drag;
+  overflow: hidden;
+}
+
+.controls-panel {
+  position: relative;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  background-color: #E7E7E7;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  -webkit-app-region: drag;
+  padding: 0 10px;
+  z-index: 2000;
+  -webkit-app-region: no-drag !important;
+}
+
+.add-controls, .edit-controls {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+}
+
+.add-controls.hidden {
+    display: none !important;
+}
+
+.edit-controls {
+    display: none;
+}
+
+.edit-controls.active {
+    display: flex;
+}
+
+.dropdown-content,
+.size-btn {
+    -webkit-app-region: no-drag !important;
+    cursor: pointer;
+    pointer-events: auto !important;
+}
+
+.controls-panel button {
+    font-size: 26px; /* Larger text */
+    width: auto; /* Let the button width fit the bigger text */
+    padding: 2px 15px;
+    line-height: 25px; /* Center text vertically */
+    white-space: nowrap;
+}
+
+.corkboard {
+    width: 100%;
+    height: calc(100vh - 30px);
+    position: relative;
+    z-index: 1;
+    -webkit-app-region: no-drag !important;
+    overflow: hidden;
+}
+
+/* notes */
+
+.note {
+    position: absolute !important;
+    overflow: visible !important;
+    background-color: #fff9c4;
+    padding: 10px;
+    box-shadow: 2px 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: grab;
+    z-index: 10;
+    pointer-events: auto !important;
+    -webkit-user-drag: none;
+    display: flex;
+    flex-direction: column;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.note.selected {
+    outline: none !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    z-index: 500 !important;
+}
+
+.note textarea {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    resize: none;
+    outline: none;
+    font-family: "Just Another Hand", cursive;
+    font-size: 14px; 
+    letter-spacing: 0.2px;
+    pointer-events: auto;
+    cursor: text;
+}
+
+.note textarea::placeholder {
+    font-size: 14px; 
+    opacity: 0.7;
+    padding: 0;
+    margin: 0;
+}
+
+.note textarea::-webkit-scrollbar {
+    width: 3px;
+    margin: 2px;
+}
+
+.note textarea::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.05);
+    border-radius: 10px;
+}
+
+.note textarea::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,0.2);
+    border-radius: 10px;
+}
+
+.note textarea::-webkit-scrollbar-thumb:hover {
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+}
+
+.controls-panel button {
+  width: 80px;
+  height: 30px;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: "Just Another Hand", cursive;
+  font-size: 20px;
+}
+
+.quit {
+    position: absolute;
+    right: 10px;
+    width: 30px !important;
+}
+
+.add-todo-panel, .add-image-panel {
+    position: relative;
+}
+
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 35px;
+    width: 130px;
+    background-color: #E7E7E7;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 2100;
+    padding: 5px 0;
+    min-height: 120px;
+    justify-content: center;
+    align-items: center;
+}
+#todo-menu.show-panel {
+    display: block !important;
+}
+
+.todo-panel {
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: flex-start; 
+    height: 190px;
+    width: 100%;
+    padding: 10px;
+    gap: 5px;
+}
+
+.size-btn {
+    background: none;
+    border: none;
+    transition: transform 0.2s;
+    width: 100%; 
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    right: 30px; /* Reset from 30px to keep it centered */
+    gap: 15px; /* Slightly tighter gap */
+    margin: 5px 0; /* Reduced from 10px to 5px */
+}
+
+.size-btn:hover {
+    transform: scale(1.05);
+}
+
+.size-btn img {       
+    height: auto;
+    display: block;
+    margin: 0px;
+}
+/* Small preview */
+.size-btn.small img {
+  width: 45px;
+  height: 45px;
+}
+
+/* Medium preview */
+.size-btn.medium img {
+  width: 80px;
+  height: 45px;
+}
+
+/* Large preview */
+.size-btn.large img {
+  width: 80px;
+  height: 80px;
+}
+
+
+.note.small { width: 60px; height: 60px; }
+.note.medium { width: 130px; height: 60px; }
+.note.large { width: 140px; height: 140px; }
+
+.drag-handle {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    -webkit-app-region: drag;
+    z-index: 999;
+    cursor: move;
+}
+
+.edit-color-panel {
+    position: relative;
+}
+
+.edit-pin-panel {
+    position:relative;
+}
+
+#edit-color-menu.show-panel {
+    display: block !important;
+}
+
+#edit-pin-menu.show-panel {
+    display: block !important;
+}
+
+.show-panel {
+    display: flex !important;
+}
+#edit-color-menu {
+    width: 120px;
+    padding: 10px 0; /* Ensures no side padding pushes the grid */
+    left: 60px; /* Moves the left edge to the middle of the parent button */
+    transform: translateX(-50%); /* Pulls it back by half its width to center it */
+    justify-content: center;
+    height: 235px;
+}
+
+#edit-pin-menu {
+    width: 120px;
+    padding: 10 px 0;
+    left: 60px;
+    transform: translateX(-50%);
+    justify-content: center;
+    height: 200px;
+} 
+
+.color-options-grid {
+    display: grid;
+    grid-template-columns: 45px 45px; /* Forces two 45px columns */
+    grid-template-rows: repeat(4, 45px);
+    gap: 10px;
+    width: 120px; /* Makes the grid take up the full 120px */
+    justify-content: center; /* Centers the 100px total grid inside the 120px panel */
+    margin-left: -17px;
+    align-items: center;
+}
+
+.pin-options-grid {
+    display: grid;
+    grid-template-columns: 45px 45px;
+    grid-template-rows: repeat(4, 45px);
+    gap: 10px;
+    width: 120px;
+    justify-content: center;
+    align-items: center;
+    margin-left: -17px;
+}
+
+.color-btn, .pin-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.color-btn img , .pin-btn img{
+    width: 45px !important;
+    height: 45px !important;
+    object-fit: fill; /* Forces the image to be a perfect square */
+    display: block;
+    /* Ensure no height: auto is present here */
+}
+
+/* pushpins */
+.pushpin {
+    position: absolute;
+    z-index: 1000;
+    pointer-events: none;
+    height: auto;
+    transition: all 0.2s ease-in-out;
+    transform: translateX(-50%);
+}
+
+/* Small Note Scaling */
+.note.small .pushpin { width: 30px; top: -15px; } /* Pushpins smaller */
+.note.small .pushpin[data-type="star"] { width: 26px; top: -12px; }
+.note.small .pushpin[data-type="clip"] { width: 22px; top: -15px; }
+.note.small .pushpin[data-type="paperclip"] { width: 32px; top: -7px;} /* Paperclip uses JS top */
+
+/* Medium Note Scaling */
+.note.medium .pushpin { width: 30px; top: -15px; } /* Pushpins smaller */
+.note.medium .pushpin[data-type="star"] { width: 42px; top: -20px; }
+.note.medium .pushpin[data-type="clip"] { width: 38px; top: -22px; }
+.note.medium .pushpin[data-type="paperclip"] { width: 32px; top: -7px; }
+
+/* Large Note Scaling */
+.note.large .pushpin { width: 30px; top: -18px; } /* Pushpins smaller */
+.note.large .pushpin[data-type="star"] { width: 65px; top: -30px; }
+.note.large .pushpin[data-type="clip"] { width: 55px; top: -35px; }
+.note.large .pushpin[data-type="paperclip"] { width: 48px; top: -10px; }
+
+.clear-all {
+    color: #ff4444 !important;
+    font-weight: bold;
+}
+
+.clear-all:hover {
+    text-decoration: underline;
+}
+
+/* connections */
+
+.connection-line {
+    stroke: #d32f2f; 
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 8, 2;
+    filter: url(#string-texture);
+    transition: stroke-width 0.2s, filter 0.2s, stroke 0.2s;
+    cursor: pointer;
+    pointer-events: auto !important;
+    vector-effect: non-scaling-stroke;
+}
+
+.connection-line:hover {
+    stroke-width: 5;
+}
+
+.selected-line {
+    /* REMOVE stroke: #ffca28; keep the original red color */
+    
+    /* Use white drop-shadows for the glow */
+    /* We keep the texture filter so the line stays 'wiggly' */
+    filter: url(#string-texture) 
+            drop-shadow(0 0 4px rgba(255, 255, 255, 0.8)) 
+            drop-shadow(0 0 8px rgba(255, 255, 255, 0.4)) !important;
+    
+    /* Optional: slightly thicken the line when selected to make it pop */
+    stroke-width: 5;
+}
+
+.note.connection-target {
+    outline: 3px dashed #ff4444 !important;
+    transform: scale(1.05);
+    transition: transform 0.2s;
+}
+
+#connection-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+    /* ADD THIS: */
+    overflow: visible !important;
+}
+
+.connection-line {
+    stroke: #d32f2f; /* Darker red */
+    stroke-width: 4;
+    stroke-linecap: round;
+    /* The magic bits: */
+    stroke-dasharray: 8, 2; /* Creates a twisted fiber look */
+    filter: url(#string-texture); /* Applies the organic wiggle */
+    transition: stroke-width 0.2s;
+}
+
+/* Custom Size Modal */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2000;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: #ffffff; /* Paper-like color */
+    padding: 20px;
+    border-radius: 8px;
+    border: 3px solid #8b4513;
+    text-align: center;
+    width: 400px;
+}
+
+.size-options {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.img-size-btn {
+    background: #fff;
+    border: 2px solid #8b4513;
+    padding: 10px;
+    cursor: pointer;
+    width: 80px;
+    font-family: inherit;
+    font-size: 22px;
+}
+
+.img-size-btn span { font-size: 10px; color: #666; }
+
+.image-note {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    line-height: 0 !important;
+}
+
+.image-note.selected {
+    outline: none !important;
+    /* This creates the 'shadow-ish' soft glow */
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.9));
+    z-index: 500 !important;
+}
+
+.image-note img {
+    display: block;
+    border-radius: 0; /* Remove rounding if you want sharp corners */
+    -webkit-user-drag: none;
+}
+
+
+.upload-btn {
+    width: 80%;
+    height: 40px;
+    background-color: white;
+    border: 2px solid #8b4513;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-family: "Just Another Hand", cursive;
+    font-size: 24px;
+    transition: background 0.2s;
+}
+
+.upload-btn:hover {
+    background: #f0f0f0;
+}
+
+#image-menu.show-panel {
+    display: flex !important; /* Use flex to center the upload button */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.rotate-handle {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 20px;
+    height: 20px;
+    cursor: url('https://findicons.com/files/icons/2315/picol_vector/20/refresh.png'), auto;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+    z-index: 10;
+}
+
+.rotate-zone {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 25px; 
+    height: 25px;
+    cursor: alias; /* or 'crosshair' or a custom refresh icon URL */
+    z-index: 20;
+}
